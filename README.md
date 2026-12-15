@@ -17,7 +17,12 @@ The plan and the decisions live in [`shade/harness`](https://gitlab.simgroep.nl/
 | PHPStan level 8, strict rules, deprecation rules | all | types, `null`, deprecated calls |
 | `spaze/phpstan-disallowed-calls` | all | `eval`, `extract`, shell execution, debug output, `rand`/`uniqid` for tokens, `DateTime` (use `DateTimeImmutable`) |
 | own rule `shade.dynamicInclude` | all | `include`/`require` only with a fixed path |
-| superglobals | Symfony, Drupal | `$_GET`, `$_POST` and so on: use the request object |
+| own rules `shade.classLength`, `shade.publicMethods` | all | at most 200 lines (without docblocks) and 10 public methods per class |
+| own rule `shade.classNameAndOr` | all | no `And`/`Or` in a class name |
+| own rule `shade.streamRewind` | all | in middleware, `rewind()` before `getContents()` |
+| superglobals, `echo`/`print` | Symfony, Drupal | use the request object; output goes through a Response, Twig or a render array |
+| own rules `shade.routeRequirement`, `shade.routeOrder` | Symfony | a requirement for `{id}`-like route parameters; specific routes before parametric ones |
+| own rule `shade.flushInListener` | Symfony | no `flush()` in listeners, subscribers and middleware |
 | `phpstan-symfony`, `phpstan-doctrine` | Symfony | container, Doctrine mapping |
 | `mglaman/phpstan-drupal` | Drupal | Drupal APIs, entity queries without `accessCheck()` |
 | php-cs-fixer | plain PHP, Symfony | the SIMgroep style of `simgroep/coding-standards` 2.1, unchanged |
@@ -94,6 +99,9 @@ In the pipeline: `vendor/bin/grumphp run --no-interaction`.
 
 A project without tickets states its commit message format in its `CLAUDE.md` and sets
 `git_commit_message: { matchers: [] }` in its `grumphp.yml`.
+
+A documented exception is ignored on the line itself, with the reason:
+`// @phpstan-ignore shade.classLength (state machine with one method per transition)`.
 
 ## Existing code: the baseline
 
