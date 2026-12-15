@@ -15,7 +15,7 @@ use PHPStan\Rules\RuleErrorBuilder;
 
 /**
  * At most 200 lines (without docblocks) and 10 public methods (without magic methods) per class.
- * A documented exception gets @phpstan-ignore with the reason.
+ * A documented exception is ignored in place, with the reason (phpstan-ignore shade.classLength).
  *
  * @implements Rule<Class_>
  */
