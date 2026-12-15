@@ -184,12 +184,25 @@ foreach (['base' => 'base', 'symfony' => 'symfony'] as $set => $fixtures) {
     $checks->add('phpstan ' . $set . ': good code gives no reports', $reports === [], implode(' | ', $reports));
 }
 
-$expected = ['disallowed.eval', 'exec()', 'var_dump()', 'shade.dynamicInclude', 'DateTime::__construct', 'missingType.return'];
+$expected = [
+    'disallowed.eval',
+    'exec()',
+    'var_dump()',
+    'shade.dynamicInclude',
+    'use DateTimeImmutable',
+    'missingType.return',
+    'follows optional',
+    'shade.classNameAndOr',
+    'shade.classLength',
+    'shade.publicMethods',
+    'shade.streamRewind',
+];
 $absent   = missing(phpstanReports('config/phpstan/base.neon', 'test/fixtures/base/bad'), $expected);
 $checks->add('phpstan base: bad code gives the expected reports', $absent === [], 'missing: ' . implode(', ', $absent));
 
-$absent = missing(phpstanReports('config/phpstan/symfony.neon', 'test/fixtures/symfony/bad'), ['$_GET']);
-$checks->add('phpstan symfony: superglobals are reported', $absent === [], 'missing: ' . implode(', ', $absent));
+$expected = ['$_GET', 'echo', 'shade.routeRequirement', 'shade.routeOrder', 'shade.flushInListener'];
+$absent   = missing(phpstanReports('config/phpstan/symfony.neon', 'test/fixtures/symfony/bad'), $expected);
+$checks->add('phpstan symfony: bad code gives the expected reports', $absent === [], 'missing: ' . implode(', ', $absent));
 
 [$exitCode, $output] = runTool('php-cs-fixer', ['check', '--config=test/php-cs-fixer.php', '--diff', 'test/fixtures/base/good', 'test/fixtures/symfony/good']);
 $checks->add('php-cs-fixer: good code is in style', $exitCode === 0, $output);

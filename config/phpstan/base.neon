@@ -42,10 +42,13 @@ parameters:
         -
             function: 'date_create()'
             message: 'use new DateTimeImmutable() (stack/php-symfony.md)'
-    disallowedMethodCalls:
+    disallowedClasses:
         -
-            method: 'DateTime::__construct()'
+            class: 'DateTime'
             message: 'use DateTimeImmutable (stack/php-symfony.md)'
 
 rules:
+    - Shade\PhpStandards\PHPStan\ConjunctionClassNameRule
+    - Shade\PhpStandards\PHPStan\ClassSizeRule
     - Shade\PhpStandards\PHPStan\NoDynamicIncludeRule
+    - Shade\PhpStandards\PHPStan\StreamRewindRule

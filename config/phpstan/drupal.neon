@@ -10,6 +10,12 @@ parameters:
         - install
         - profile
         - theme
+    disallowedFunctionCalls:
+        -
+            function:
+                - 'echo()'
+                - 'print()'
+            message: 'output goes through a render array or Twig, which escapes it (security/owasp/owasp-a05-injection.md)'
     disallowedSuperglobals:
         -
             superglobal:

@@ -3,6 +3,12 @@ includes:
     - base.neon
 
 parameters:
+    disallowedFunctionCalls:
+        -
+            function:
+                - 'echo()'
+                - 'print()'
+            message: 'output goes through a Response or Twig, which escapes it (security/owasp/owasp-a05-injection.md)'
     disallowedSuperglobals:
         -
             superglobal:
@@ -13,3 +19,8 @@ parameters:
                 - '$_REQUEST'
                 - '$_SESSION'
             message: 'use the Request object (stack/php-symfony.md)'
+
+rules:
+    - Shade\PhpStandards\PHPStan\FlushInListenerRule
+    - Shade\PhpStandards\PHPStan\RouteOrderRule
+    - Shade\PhpStandards\PHPStan\RouteRequirementRule
