@@ -5,13 +5,23 @@ declare(strict_types=1);
 namespace Shade\PhpStandards\PHPStan;
 
 use PhpParser\Node;
+use PhpParser\Node\Expr;
+use PhpParser\Node\Expr\BinaryOp\Concat;
+use PhpParser\Node\Expr\ClassConstFetch;
+use PhpParser\Node\Expr\ConstFetch;
+use PhpParser\Node\Expr\FuncCall;
 use PhpParser\Node\Expr\Include_;
+use PhpParser\Node\Name;
+use PhpParser\Node\Scalar\MagicConst\Dir;
+use PhpParser\Node\Scalar\MagicConst\File;
+use PhpParser\Node\Scalar\String_;
 use PHPStan\Analyser\Scope;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
 /**
- * Reports include and require with a path that is not known while analysing, such as a variable.
+ * Reports include and require with a path built from data, such as a variable.
+ * A path of literals, constants, __DIR__, __FILE__ and dirname() of those is fixed.
  *
  * @implements Rule<Include_>
  */
@@ -24,7 +34,7 @@ final class NoDynamicIncludeRule implements Rule
 
     public function processNode(Node $node, Scope $scope): array
     {
-        if ($scope->getType($node->expr)->getConstantStrings() !== []) {
+        if ($this->isFixedPath($node->expr)) {
             return [];
         }
 
@@ -33,5 +43,29 @@ final class NoDynamicIncludeRule implements Rule
                 ->identifier('shade.dynamicInclude')
                 ->build(),
         ];
+    }
+
+    private function isFixedPath(Expr $path): bool
+    {
+        if ($path instanceof String_ || $path instanceof Dir || $path instanceof File) {
+            return true;
+        }
+        if ($path instanceof ConstFetch || $path instanceof ClassConstFetch) {
+            return true;
+        }
+        if ($path instanceof Concat) {
+            return $this->isFixedPath($path->left) && $this->isFixedPath($path->right);
+        }
+        if ($path instanceof FuncCall && $path->name instanceof Name && $path->name->toLowerString() === 'dirname') {
+            foreach ($path->getArgs() as $argument) {
+                if (! $this->isFixedPath($argument->value)) {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        return false;
     }
 }

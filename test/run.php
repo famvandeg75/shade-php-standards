@@ -36,21 +36,20 @@ final class Checks
 }
 
 /**
- * @param list<string> $arguments
+ * @param list<string> $command
  *
  * @return array{int, string, string} exit code, standard output, error output
  */
-function runTool(string $tool, array $arguments): array
+function runCommand(array $command, string $directory = ROOT): array
 {
     $errorFile = tempnam(sys_get_temp_dir(), 'shade');
     if ($errorFile === false) {
         throw new RuntimeException('Cannot create a temporary file');
     }
 
-    $command = array_merge([PHP_BINARY, ROOT . '/vendor/bin/' . $tool], $arguments);
-    $process = proc_open($command, [1 => ['pipe', 'w'], 2 => ['file', $errorFile, 'w']], $pipes, ROOT);
+    $process = proc_open($command, [1 => ['pipe', 'w'], 2 => ['file', $errorFile, 'w']], $pipes, $directory);
     if (! is_resource($process)) {
-        throw new RuntimeException('Cannot start ' . $tool);
+        throw new RuntimeException('Cannot start ' . $command[0]);
     }
 
     $output = (string) stream_get_contents($pipes[1]);
@@ -60,6 +59,35 @@ function runTool(string $tool, array $arguments): array
     unlink($errorFile);
 
     return [$exitCode, $output, $errors];
+}
+
+/**
+ * @param list<string> $arguments
+ *
+ * @return array{int, string, string} exit code, standard output, error output
+ */
+function runTool(string $tool, array $arguments, string $directory = ROOT): array
+{
+    return runCommand(array_merge([PHP_BINARY, ROOT . '/vendor/bin/' . $tool], $arguments), $directory);
+}
+
+/**
+ * Stages one file in a new Git repository and runs the GrumPHP pre-commit tasks on it.
+ *
+ * @return array{int, string} exit code, output
+ */
+function preCommit(string $fixture): array
+{
+    $repository = sys_get_temp_dir() . '/shade-' . bin2hex(random_bytes(4));
+    mkdir($repository . '/templates', 0700, true);
+    copy(ROOT . '/' . $fixture, $repository . '/templates/' . basename($fixture));
+    file_put_contents($repository . '/grumphp.yml', "imports:\n    - { resource: '" . ROOT . "/grumphp/common.yml' }\n");
+    runCommand(['git', 'init', '--quiet'], $repository);
+    runCommand(['git', 'add', '.'], $repository);
+
+    [$exitCode, $output, $errors] = runTool('grumphp', ['git:pre-commit', '--config=grumphp.yml', '--no-interaction'], $repository);
+
+    return [$exitCode, $output . $errors];
 }
 
 /**
@@ -75,6 +103,7 @@ function phpstanReports(string $config, string $path): array
         '--memory-limit=1G',
         $path,
     ]);
+
     $report = json_decode($output, true);
     if (! is_array($report) || ! is_array($report['files'] ?? null)) {
         throw new RuntimeException('PHPStan gave no report for ' . $path . ': ' . $errors);
@@ -99,6 +128,7 @@ function phpstanReports(string $config, string $path): array
 function phpcsReports(string $path): array
 {
     [, $output, $errors] = runTool('phpcs', ['--standard=config/phpcs/drupal.xml', '--report=json', $path]);
+
     $report = json_decode($output, true);
     if (! is_array($report) || ! is_array($report['files'] ?? null)) {
         throw new RuntimeException('phpcs gave no report for ' . $path . ': ' . $output . $errors);
@@ -179,11 +209,10 @@ foreach (['test/grumphp.yml', 'test/grumphp-drupal.yml'] as $config) {
     $checks->add('grumphp ' . $config . ': conventional commit is refused', ! commitMessageAccepted($config, 'feat(cart): add discount'));
 }
 
-[$exitCode, $output, $errors] = runTool('grumphp', ['run', '--config=test/grumphp.yml', '--tasks=git_blacklist', '--no-interaction']);
-$checks->add(
-    'grumphp: |raw in Twig is reported',
-    $exitCode !== 0 && str_contains($output . $errors, 'twig/bad/order.html.twig') && ! str_contains($output . $errors, 'twig/good'),
-    $output . $errors,
-);
+[$exitCode, $output] = preCommit('test/fixtures/twig/good/orders.html.twig');
+$checks->add('grumphp pre-commit: Twig without |raw passes', $exitCode === 0, $output);
+
+[$exitCode, $output] = preCommit('test/fixtures/twig/bad/order.html.twig');
+$checks->add('grumphp pre-commit: |raw in Twig is refused', $exitCode !== 0 && str_contains($output, 'order.html.twig'), $output);
 
 exit($checks->report());

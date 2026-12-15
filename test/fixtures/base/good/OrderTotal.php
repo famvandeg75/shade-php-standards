@@ -28,4 +28,9 @@ final class OrderTotal
     {
         return require __DIR__ . '/config.php';
     }
+
+    public function settings(): mixed
+    {
+        return require dirname(__DIR__) . '/good/config.php';
+    }
 }
