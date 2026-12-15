@@ -197,7 +197,7 @@ $expected = [
     'shade.publicMethods',
     'shade.streamRewind',
 ];
-$absent   = missing(phpstanReports('config/phpstan/base.neon', 'test/fixtures/base/bad'), $expected);
+$absent = missing(phpstanReports('config/phpstan/base.neon', 'test/fixtures/base/bad'), $expected);
 $checks->add('phpstan base: bad code gives the expected reports', $absent === [], 'missing: ' . implode(', ', $absent));
 
 $expected = ['$_GET', 'echo', 'shade.routeRequirement', 'shade.routeOrder', 'shade.flushInListener'];
