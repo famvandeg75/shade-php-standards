@@ -1,0 +1,10 @@
+<?php
+
+/**
+ * @file
+ * Hook implementations for the Shade orders example module.
+ */
+
+function shade_orders_label($text) {
+    return t($text);
+}

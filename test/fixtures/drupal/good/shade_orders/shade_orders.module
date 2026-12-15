@@ -1,0 +1,16 @@
+<?php
+
+/**
+ * @file
+ * Hook implementations for the Shade orders example module.
+ */
+
+/**
+ * Implements hook_help().
+ */
+function shade_orders_help(string $route_name): ?string {
+  if ($route_name === 'help.page.shade_orders') {
+    return (string) t('Shows the orders of a customer.');
+  }
+  return NULL;
+}

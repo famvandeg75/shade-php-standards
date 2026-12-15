@@ -1,0 +1,9 @@
+# Plain PHP and Symfony: common tasks plus the SIMgroep style through php-cs-fixer.
+imports:
+    - { resource: common.yml }
+
+grumphp:
+    tasks:
+        phpcsfixer:
+            allow_risky: true
+            config: .php-cs-fixer.php

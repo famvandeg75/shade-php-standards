@@ -1,0 +1,22 @@
+# Base plus Drupal. mglaman/phpstan-drupal loads itself through the extension installer.
+includes:
+    - base.neon
+
+parameters:
+    fileExtensions:
+        - php
+        - module
+        - inc
+        - install
+        - profile
+        - theme
+    disallowedSuperglobals:
+        -
+            superglobal:
+                - '$_COOKIE'
+                - '$_FILES'
+                - '$_GET'
+                - '$_POST'
+                - '$_REQUEST'
+                - '$_SESSION'
+            message: 'use the request stack (stack/php-drupal.md)'

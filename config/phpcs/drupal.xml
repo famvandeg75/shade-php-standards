@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<ruleset name="SHADE Drupal">
+    <description>The Drupal and DrupalPractice standards of drupal/coder, for custom modules and themes.</description>
+    <arg name="extensions" value="php,module,inc,install,test,profile,theme"/>
+    <rule ref="Drupal"/>
+    <rule ref="DrupalPractice"/>
+</ruleset>

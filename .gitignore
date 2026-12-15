@@ -9,3 +9,5 @@ vendor/
 Thumbs.db
 .idea/
 .vscode/
+.composer-cache/
+composer.lock

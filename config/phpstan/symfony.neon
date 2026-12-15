@@ -1,0 +1,15 @@
+# Base plus Symfony. phpstan/phpstan-symfony and phpstan/phpstan-doctrine load themselves through the extension installer.
+includes:
+    - base.neon
+
+parameters:
+    disallowedSuperglobals:
+        -
+            superglobal:
+                - '$_COOKIE'
+                - '$_FILES'
+                - '$_GET'
+                - '$_POST'
+                - '$_REQUEST'
+                - '$_SESSION'
+            message: 'use the Request object (stack/php-symfony.md)'

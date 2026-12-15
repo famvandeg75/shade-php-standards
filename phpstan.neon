@@ -1,0 +1,14 @@
+# The package's own code, checked with its own base.
+includes:
+    - config/phpstan/base.neon
+
+parameters:
+    paths:
+        - config/php-cs-fixer.php
+        - src
+        - test/run.php
+    ignoreErrors:
+        -
+            identifier: disallowed.function
+            path: test/run.php
+            message: '#proc_open#'

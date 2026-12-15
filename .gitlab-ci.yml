@@ -1,0 +1,57 @@
+# lint and test block; audit is allowed to fail for now. A release tag publishes only after lint and test pass.
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+    - if: $CI_COMMIT_TAG
+
+default:
+  image:
+    name: composer:2.11.3
+    entrypoint: [""]
+  cache:
+    key: composer
+    paths: [.composer-cache/]
+  before_script:
+    - export COMPOSER_CACHE_DIR="$CI_PROJECT_DIR/.composer-cache"
+    - composer install --no-interaction --no-progress
+
+stages:
+  - check
+  - release
+
+lint:
+  stage: check
+  script:
+    # The pins are exact on purpose: every project gets the same tools (core/dependencies.md).
+    - composer validate --strict --no-check-all --no-check-lock
+    - vendor/bin/phpstan analyse --no-progress
+    - vendor/bin/php-cs-fixer check --diff
+
+test:
+  stage: check
+  script:
+    - php test/run.php
+
+audit:
+  stage: check
+  allow_failure: true
+  script:
+    - composer audit
+
+publish:
+  stage: release
+  image:
+    name: curlimages/curl:8.24.0
+    entrypoint: [""]
+  before_script: []
+  rules:
+    # Tags v* are protected: only an owner can create one (docs/conclusions.md, Choice 2).
+    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/
+  script:
+    # The job token goes in a header file, never on the command line.
+    - umask 077 && printf 'JOB-TOKEN: %s\n' "$CI_JOB_TOKEN" > /tmp/headers.txt
+    - curl --fail-with-body -H @/tmp/headers.txt --data "tag=$CI_COMMIT_TAG" "$CI_API_V4_URL/projects/$CI_PROJECT_ID/packages/composer"

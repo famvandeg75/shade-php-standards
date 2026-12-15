@@ -1,0 +1,12 @@
+# Drupal: common tasks plus the Drupal coding standard through phpcs (the project's phpcs.xml.dist).
+imports:
+    - { resource: common.yml }
+
+grumphp:
+    tasks:
+        phpcs:
+            standard: []
+            triggered_by: [php, module, inc, install, test, profile, theme]
+        phpstan:
+            memory_limit: '-1'
+            triggered_by: [php, module, inc, install, profile, theme]

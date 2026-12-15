@@ -1,0 +1,20 @@
+# Tasks for every PHP project. A project imports php.yml or drupal.yml, not this file.
+grumphp:
+    tasks:
+        composer: ~
+        git_blacklist:
+            keywords:
+                - '|raw'
+            triggered_by: [twig]
+            regexp_type: G
+        git_commit_message:
+            matchers:
+                'Start with the ticket, as in [SHOP-12] Add discount to cart (core/git.md)': '/^\[[A-Z][A-Z0-9]*-[0-9]+\] \S/'
+            case_insensitive: true
+            multiline: true
+            additional_modifiers: ''
+        phpstan:
+            memory_limit: '-1'
+        phpunit:
+            always_execute: false
+        securitychecker_composeraudit: ~

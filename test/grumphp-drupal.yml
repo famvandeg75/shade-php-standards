@@ -1,0 +1,2 @@
+imports:
+    - { resource: ../grumphp/drupal.yml }

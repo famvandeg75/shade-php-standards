@@ -1,0 +1,51 @@
+# Base for all PHP. A project includes this file, symfony.neon or drupal.neon from its own phpstan.neon.
+# Existing reports go into a baseline: vendor/bin/phpstan analyse --generate-baseline
+parameters:
+    level: 8
+    reportUnmatchedIgnoredErrors: true
+    disallowedFunctionCalls:
+        -
+            function: 'eval()'
+            message: 'eval runs code from a string (security/owasp/owasp-a05-injection.md)'
+        -
+            function: 'extract()'
+            message: 'extract creates variables from data, often user input (security/owasp/owasp-a05-injection.md)'
+        -
+            function:
+                - 'exec()'
+                - 'passthru()'
+                - 'pcntl_exec()'
+                - 'popen()'
+                - 'proc_open()'
+                - 'shell_exec()'
+                - 'system()'
+            message: 'use symfony/process with an argument array, never a shell string (security/owasp/owasp-a05-injection.md)'
+        -
+            function:
+                - 'dd()'
+                - 'debug_zval_dump()'
+                - 'dump()'
+                - 'phpinfo()'
+                - 'var_dump()'
+            message: 'debug output does not belong in committed code; use the logger (backend/logging.md)'
+        -
+            function: 'print_r()'
+            message: 'debug output does not belong in committed code; use the logger (backend/logging.md)'
+            allowParamsAnywhere:
+                2: true
+        -
+            function:
+                - 'mt_rand()'
+                - 'rand()'
+                - 'uniqid()'
+            message: 'not random enough for tokens or ids; use random_int() or random_bytes() (security/owasp/owasp-a04-cryptographic-failures.md)'
+        -
+            function: 'date_create()'
+            message: 'use new DateTimeImmutable() (stack/php-symfony.md)'
+    disallowedMethodCalls:
+        -
+            method: 'DateTime::__construct()'
+            message: 'use DateTimeImmutable (stack/php-symfony.md)'
+
+rules:
+    - Shade\PhpStandards\PHPStan\NoDynamicIncludeRule
