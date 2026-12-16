@@ -1,4 +1,4 @@
-# lint and test block; audit is allowed to fail for now. A release tag publishes only after lint and test pass.
+# lint and test block; audit is allowed to fail for now. A release tag runs the same checks; projects install the tag straight from Git.
 
 workflow:
   rules:
@@ -21,7 +21,6 @@ default:
 
 stages:
   - check
-  - release
 
 lint:
   stage: check
@@ -41,19 +40,3 @@ audit:
   allow_failure: true
   script:
     - composer audit
-
-publish:
-  stage: release
-  image:
-    name: curlimages/curl:8.24.0
-    entrypoint: [""]
-  before_script: []
-  rules:
-    # Tags v* are protected: only an owner can create one (docs/conclusions.md, Choice 2).
-    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/
-  script:
-    # The job token goes in a header file, never on the command line.
-    - |
-      umask 077
-      printf 'JOB-TOKEN: %s\n' "$CI_JOB_TOKEN" > /tmp/headers.txt
-    - curl --fail-with-body -H @/tmp/headers.txt --data "tag=$CI_COMMIT_TAG" "$CI_API_V4_URL/projects/$CI_PROJECT_ID/packages/composer"

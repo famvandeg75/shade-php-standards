@@ -31,17 +31,17 @@ The plan and the decisions live in [`shade/harness`](https://gitlab.simgroep.nl/
 
 ## Use in a project
 
-Add the SHADE package source once, and a token for it in `auth.json` (not committed):
+Add this repository as a package source once. Composer fetches it straight from Git with your SSH
+key and takes the version from the tag (this GitLab has no package registry):
 
 ```json
 "repositories": [
-    { "type": "composer", "url": "https://gitlab.simgroep.nl/api/v4/group/1389/-/packages/composer/packages.json" }
+    { "type": "vcs", "url": "git@gitlab.simgroep.nl:shade/php-standards.git" }
 ]
 ```
 
 ```
-composer config --global gitlab-token.gitlab.simgroep.nl <personal access token with read_api>
-composer require --dev shade/php-standards
+composer require --dev shade/php-standards:0.2.0
 ```
 
 Allow its Composer plugins when asked (`phpro/grumphp-shim`, `phpstan/extension-installer`), then
@@ -129,5 +129,5 @@ The versions are exact: every project gets the same tools. `composer validate` t
 
 ## Releasing
 
-Only an owner creates a tag `vX.Y.Z`; the pipeline then registers that version in the GitLab
-Composer registry of the group.
+Only an owner creates a tag `vX.Y.Z`; projects then require that version. The pipeline of
+`shade/ci-templates` fetches the repository with the CI job token.
