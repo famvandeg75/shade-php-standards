@@ -41,7 +41,7 @@ key and takes the version from the tag (this GitLab has no package registry):
 ```
 
 ```
-composer require --dev shade/php-standards:0.2.0
+composer require --dev shade/php-standards:0.3.0
 ```
 
 Allow its Composer plugins when asked (`phpro/grumphp-shim`, `phpstan/extension-installer`), then
