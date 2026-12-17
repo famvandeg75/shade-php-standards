@@ -19,7 +19,7 @@
         "phpstan/phpstan-doctrine": "2.1.9",
         "phpstan/phpstan-symfony": "2.1.3",
         "psr/http-message": "2.0",
-        "symfony/routing": "8.2.1"
+        "symfony/routing": "8.2.2"
     },
     "suggest": {
         "phpstan/phpstan-symfony": "Symfony projects: 2.1.3",
