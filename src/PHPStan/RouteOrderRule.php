@@ -30,7 +30,7 @@ final class RouteOrderRule implements Rule
             foreach (RouteRules::routes($method) as $route) {
                 foreach ($earlier as $parametric) {
                     if ($route['path'] !== $parametric && RouteRules::parameters($route['path'], true) === [] && $this->matches($parametric, $route['path'])) {
-                        $errors[] = RuleErrorBuilder::message(sprintf('Route %s must come before %s, which also matches it (stack/php-symfony.md).', $route['path'], $parametric))
+                        $errors[] = RuleErrorBuilder::message(sprintf('Route %s must come before %s, which also matches it (stack/symfony.md).', $route['path'], $parametric))
                             ->identifier('shade.routeOrder')
                             ->line($route['line'])
                             ->build();

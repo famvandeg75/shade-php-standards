@@ -28,7 +28,7 @@ final class RouteRequirementRule implements Rule
         foreach (RouteRules::routes($node) as $route) {
             foreach (RouteRules::parameters($route['path'], false) as $parameter) {
                 if (preg_match('/^(id|uuid)$|(Id|Uuid)$/', $parameter) === 1 && ! in_array($parameter, $route['requirements'], true)) {
-                    $errors[] = RuleErrorBuilder::message(sprintf('Route %s needs a requirement for {%s}, such as Requirement::UUID or Requirement::DIGITS (stack/php-symfony.md).', $route['path'], $parameter))
+                    $errors[] = RuleErrorBuilder::message(sprintf('Route %s needs a requirement for {%s}, such as Requirement::UUID or Requirement::DIGITS (stack/symfony.md).', $route['path'], $parameter))
                         ->identifier('shade.routeRequirement')
                         ->line($route['line'])
                         ->build();

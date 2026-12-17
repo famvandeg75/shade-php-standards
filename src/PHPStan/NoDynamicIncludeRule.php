@@ -39,7 +39,7 @@ final class NoDynamicIncludeRule implements Rule
         }
 
         return [
-            RuleErrorBuilder::message('Include or require only a fixed path, never one built from data (security/owasp/owasp-a05-injection.md).')
+            RuleErrorBuilder::message('Include or require only a fixed path, never one built from data (general/security.md).')
                 ->identifier('shade.dynamicInclude')
                 ->build(),
         ];

@@ -55,7 +55,7 @@ final class StreamRewindRule implements Rule
             }
             $stream = $printer->prettyPrintExpr($call->var);
             if (! isset($rewound[$stream]) || $rewound[$stream] > $call->getStartFilePos()) {
-                $errors[] = RuleErrorBuilder::message(sprintf('Call %s->rewind() before getContents(): another layer may have read the stream (stack/php-symfony.md).', $stream))
+                $errors[] = RuleErrorBuilder::message(sprintf('Call %s->rewind() before getContents(): another layer may have read the stream (stack/symfony.md).', $stream))
                     ->identifier('shade.streamRewind')
                     ->line($call->getStartLine())
                     ->build();

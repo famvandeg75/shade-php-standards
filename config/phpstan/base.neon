@@ -6,10 +6,10 @@ parameters:
     disallowedFunctionCalls:
         -
             function: 'eval()'
-            message: 'eval runs code from a string (security/owasp/owasp-a05-injection.md)'
+            message: 'eval runs code from a string (general/security.md)'
         -
             function: 'extract()'
-            message: 'extract creates variables from data, often user input (security/owasp/owasp-a05-injection.md)'
+            message: 'extract creates variables from data, often user input (general/security.md)'
         -
             function:
                 - 'exec()'
@@ -19,7 +19,7 @@ parameters:
                 - 'proc_open()'
                 - 'shell_exec()'
                 - 'system()'
-            message: 'use symfony/process with an argument array, never a shell string (security/owasp/owasp-a05-injection.md)'
+            message: 'use symfony/process with an argument array, never a shell string (general/security.md)'
         -
             function:
                 - 'dd()'
@@ -27,10 +27,10 @@ parameters:
                 - 'dump()'
                 - 'phpinfo()'
                 - 'var_dump()'
-            message: 'debug output does not belong in committed code; use the logger (backend/logging.md)'
+            message: 'debug output does not belong in committed code; use the logger (general/logging.md)'
         -
             function: 'print_r()'
-            message: 'debug output does not belong in committed code; use the logger (backend/logging.md)'
+            message: 'debug output does not belong in committed code; use the logger (general/logging.md)'
             allowParamsAnywhere:
                 2: true
         -
@@ -38,14 +38,14 @@ parameters:
                 - 'mt_rand()'
                 - 'rand()'
                 - 'uniqid()'
-            message: 'not random enough for tokens or ids; use random_int() or random_bytes() (security/owasp/owasp-a04-cryptographic-failures.md)'
+            message: 'not random enough for tokens or ids; use random_int() or random_bytes() (topic/auth-details.md)'
         -
             function: 'date_create()'
-            message: 'use new DateTimeImmutable() (stack/php-symfony.md)'
+            message: 'use new DateTimeImmutable() (stack/php.md)'
     disallowedClasses:
         -
             class: 'DateTime'
-            message: 'use DateTimeImmutable (stack/php-symfony.md)'
+            message: 'use DateTimeImmutable (stack/php.md)'
 
 rules:
     - Shade\PhpStandards\PHPStan\ConjunctionClassNameRule

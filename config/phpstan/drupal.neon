@@ -15,7 +15,7 @@ parameters:
             function:
                 - 'echo()'
                 - 'print()'
-            message: 'output goes through a render array or Twig, which escapes it (security/owasp/owasp-a05-injection.md)'
+            message: 'output goes through a render array or Twig, which escapes it (stack/drupal.md)'
     disallowedSuperglobals:
         -
             superglobal:
@@ -25,4 +25,4 @@ parameters:
                 - '$_POST'
                 - '$_REQUEST'
                 - '$_SESSION'
-            message: 'use the request stack (stack/php-drupal.md)'
+            message: 'use the request stack'

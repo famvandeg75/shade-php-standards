@@ -38,7 +38,7 @@ final class ClassSizeRule implements Rule
         $lines = $node->getEndLine() - $node->getStartLine() + 1 - $this->docblockLines($node);
         if ($lines > self::MAX_LINES) {
             $errors[] = $this->error(
-                sprintf('Class %s has %d lines; split it above %d (stack/php-class-design.md).', $name, $lines, self::MAX_LINES),
+                sprintf('Class %s has %d lines; split it above %d (general/code-quality.md).', $name, $lines, self::MAX_LINES),
                 'shade.classLength',
             );
         }
@@ -49,7 +49,7 @@ final class ClassSizeRule implements Rule
         ));
         if ($publicMethods > self::MAX_PUBLIC_METHODS) {
             $errors[] = $this->error(
-                sprintf('Class %s has %d public methods; split it above %d (stack/php-class-design.md).', $name, $publicMethods, self::MAX_PUBLIC_METHODS),
+                sprintf('Class %s has %d public methods; split it above %d.', $name, $publicMethods, self::MAX_PUBLIC_METHODS),
                 'shade.publicMethods',
             );
         }

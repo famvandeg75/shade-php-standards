@@ -51,7 +51,7 @@ final class FlushInListenerRule implements Rule
         }
 
         return [
-            RuleErrorBuilder::message(sprintf('%s must not flush(): it writes the whole Unit of Work; use DBAL or a separate EntityManager (stack/php-symfony.md).', $class->getDisplayName()))
+            RuleErrorBuilder::message(sprintf('%s must not flush(): it writes the whole Unit of Work; use DBAL or a separate EntityManager (stack/symfony.md).', $class->getDisplayName()))
                 ->identifier('shade.flushInListener')
                 ->build(),
         ];

@@ -29,7 +29,7 @@ final class ConjunctionClassNameRule implements Rule
         }
 
         return [
-            RuleErrorBuilder::message(sprintf('Class %s does two things, judging by And/Or in its name: split it (stack/php-class-design.md).', $node->name->toString()))
+            RuleErrorBuilder::message(sprintf('Class %s does two things, judging by And/Or in its name: split it (stack/php.md).', $node->name->toString()))
                 ->identifier('shade.classNameAndOr')
                 ->build(),
         ];

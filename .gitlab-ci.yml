@@ -25,7 +25,7 @@ stages:
 lint:
   stage: check
   script:
-    # The pins are exact on purpose: every project gets the same tools (core/dependencies.md).
+    # The pins are exact on purpose: every project gets the same tools (topic/dependencies.md).
     - composer validate --strict --no-check-all --no-check-lock
     - vendor/bin/phpstan analyse --no-progress
     - vendor/bin/php-cs-fixer check --diff
