@@ -18,7 +18,7 @@ parameters:
                 - '$_POST'
                 - '$_REQUEST'
                 - '$_SESSION'
-            message: 'use the Request object'
+            message: 'use the Request object (stack/symfony.md)'
 
 rules:
     - Shade\PhpStandards\PHPStan\FlushInListenerRule

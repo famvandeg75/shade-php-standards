@@ -17,7 +17,7 @@ The plan and the decisions live in [`shade/harness`](https://gitlab.simgroep.nl/
 | PHPStan level 8, strict rules, deprecation rules | all | types, `null`, deprecated calls |
 | `spaze/phpstan-disallowed-calls` | all | `eval`, `extract`, shell execution, debug output, `rand`/`uniqid` for tokens, `DateTime` (use `DateTimeImmutable`) |
 | own rule `shade.dynamicInclude` | all | `include`/`require` only with a fixed path |
-| own rules `shade.classLength`, `shade.publicMethods` | all | at most 200 lines (without docblocks) and 10 public methods per class |
+| own rule `shade.classLength` | all | at most 200 lines (without docblocks) per class |
 | own rule `shade.classNameAndOr` | all | no `And`/`Or` in a class name |
 | own rule `shade.streamRewind` | all | in middleware, `rewind()` before `getContents()` |
 | superglobals, `echo`/`print` | Symfony, Drupal | use the request object; output goes through a Response, Twig or a render array |

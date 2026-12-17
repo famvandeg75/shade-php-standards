@@ -194,7 +194,6 @@ $expected = [
     'follows optional',
     'shade.classNameAndOr',
     'shade.classLength',
-    'shade.publicMethods',
     'shade.streamRewind',
 ];
 $absent = missing(phpstanReports('config/phpstan/base.neon', 'test/fixtures/base/bad'), $expected);

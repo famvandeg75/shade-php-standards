@@ -25,4 +25,4 @@ parameters:
                 - '$_POST'
                 - '$_REQUEST'
                 - '$_SESSION'
-            message: 'use the request stack'
+            message: 'use the request stack (stack/drupal.md)'
